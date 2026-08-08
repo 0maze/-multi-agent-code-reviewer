@@ -1,5 +1,4 @@
 
-App · PY
 """
 Full-fledged version: a user pastes code or uploads a file, and gets a
 complete multi-agent review (bugs, security, style, summary) back in the
