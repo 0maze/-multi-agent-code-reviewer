@@ -1,5 +1,5 @@
 
-
+App · PY
 """
 Full-fledged version: a user pastes code or uploads a file, and gets a
 complete multi-agent review (bugs, security, style, summary) back in the
@@ -8,7 +8,15 @@ browser. This is the demoable app - run with:
     streamlit run app.py
 """
  
+import os
+ 
 import streamlit as st
+ 
+# Streamlit Cloud secrets don't always auto-populate os.environ before
+# other modules import - so we bridge it explicitly here, before importing
+# anything that reads GROQ_API_KEY (main.py -> agents.py -> ChatGroq).
+if "GROQ_API_KEY" in st.secrets:
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
  
 from main import review_code, baseline_review
 from diff_utils import get_github_file_content
