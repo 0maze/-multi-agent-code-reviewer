@@ -8,11 +8,16 @@ Works on a git diff OR a full pasted/uploaded file - same functions either way.
 
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
+import os
 
 load_dotenv()
 
-llm = ChatGroq(model="llama-3.3-70b-versatile", max_tokens=1200)
-
+llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    groq_api_key=os.getenv("GROQ_API_KEY"),
+    max_tokens=1200,
+    temperature=0
+)
 
 # ---------------------------------------------------------------------------
 # DAY 1: single-agent baseline.
